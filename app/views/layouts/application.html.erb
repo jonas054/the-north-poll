@@ -14,9 +14,7 @@
 
   <body>
     <h1>
-      <%=
-        link_to image_tag('iconfinder_compass-direction-navigation_5494256.png'), "/"
-        %>
+      <%= link_to image_tag('iconfinder_compass-direction-navigation_5494256.png', class: 'compass'), "/" %>
       <span class="appname">The North Poll</span>
     </h1>
     <%= content_for :render_async %>
