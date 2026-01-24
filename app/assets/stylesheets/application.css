@@ -86,7 +86,7 @@ input[type='radio'] {
 }
 
 /* Responsive design: smaller font sizes for tablets and desktops */
-@media (min-width: 1500px) {
+@media (min-width: 768px) {
     h1 {
         font-size: 1.9rem;
     }
