@@ -83,7 +83,7 @@ input[type='radio'] {
     border: 1px solid #c5cdd9;
     border-radius: 4mm;
     padding: 4mm;
-    margin: 4mm 0;
+    margin: 8mm 0;
 }
 
 .next-poll-frame input[type='text'],
