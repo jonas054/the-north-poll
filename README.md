@@ -6,6 +6,50 @@ vote on issues quickly and without hassle.
 The original use case was [OKR](https://en.wikipedia.org/wiki/OKR)
 confidence levels.
 
+## Run locally
+
+The app requires Ruby 3.4.9, Node 16.13.2, Yarn 1.21.1, and PostgreSQL.
+Use a Ruby and Node version manager to activate the versions declared in
+`.ruby-version` and `package.json`.
+
+Install the dependencies and prepare the development and test databases:
+
+```sh
+bundle install
+corepack enable
+corepack prepare yarn@1.21.1 --activate
+corepack yarn install --frozen-lockfile --ignore-engines
+bin/rails db:prepare
+```
+
+Start Rails and Webpack in separate terminals:
+
+```sh
+./bin/rails s
+```
+
+```sh
+corepack yarn --version
+./bin/webpack-dev-server
+```
+
+Open `http://127.0.0.1:3000`. The Webpack development server runs on port
+3035 and is needed for the JavaScript and live-update features. `rails s`
+alone will render the server pages, but JavaScript assets will not load.
+
+## Test locally
+
+Create or prepare the test database, then run the Rails test suite:
+
+```sh
+RAILS_ENV=test bin/rails db:prepare
+bin/rails test
+```
+
+There is no separate JavaScript test runner. The Rails tests cover the
+models and controllers; use the browser to test the poll creation and
+voting flows interactively.
+
 ![image](https://user-images.githubusercontent.com/336720/135056201-a93c5e8c-1c51-4c97-b2c7-74aa4802e50c.png)
 
 ## Features
