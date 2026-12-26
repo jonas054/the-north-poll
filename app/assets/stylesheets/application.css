@@ -107,3 +107,126 @@ span.invisible-odd {
   display: table;
   clear: both;
 }
+
+/* Desktop: the mm-based sizes above are tuned for phones. */
+@media (min-width: 900px) {
+  * {
+    font-size: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  html {
+    background: #eef2f7;
+  }
+
+  body {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 2rem 3rem 4rem;
+    line-height: 1.5;
+    color: #1d2433;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  a {
+    color: #1f6feb;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 36px;
+    margin: 0 0 2rem;
+  }
+
+  h1 img {
+    height: 64px;
+    width: auto;
+  }
+
+  .appname {
+    font-size: 36px;
+    vertical-align: middle;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .radiotext {
+    font-size: 22px;
+    vertical-align: middle;
+  }
+
+  p.scaletext {
+    font-size: 22px;
+    margin: 0.25em 0;
+    vertical-align: middle;
+  }
+
+  .help {
+    font-size: 15px;
+  }
+
+  .error-message {
+    color: #d1242f;
+  }
+
+  input[type='radio'] {
+    height: 18px;
+    width: 18px;
+    margin: 0 18px 0 16px;
+    vertical-align: middle;
+    accent-color: #1f6feb;
+  }
+
+  input[type='text'] {
+    padding: 8px 10px;
+    border: 1px solid #c5cdd9;
+    border-radius: 6px;
+    width: min(100%, 420px);
+  }
+
+  .rename-form input[type='text'] {
+    width: min(100%, 320px);
+  }
+
+  .rename-form input {
+    margin: 0 8px 0 0;
+  }
+
+  input[type='submit'] {
+    padding: 8px 18px;
+    border: 1px solid #1f6feb;
+    border-radius: 6px;
+    background: #1f6feb;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  input[type='submit']:hover {
+    background: #1a5bd1;
+  }
+
+  td,
+  th {
+    padding: 8px 14px;
+    border-color: #c5cdd9;
+  }
+
+  tr.striped:nth-child(even) {
+    background-color: #f0f6ff;
+  }
+
+  .error {
+    border: 2px solid #d1242f;
+  }
+}
