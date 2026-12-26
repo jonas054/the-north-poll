@@ -198,9 +198,9 @@ GEM
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
-    rack-mini-profiler (2.3.2)
-      rack (>= 1.2.0)
-    rack-proxy (0.7.0)
+    rack-mini-profiler (5.0.2)
+      rack (>= 2.1.0)
+    rack-proxy (0.8.3)
       rack
     rack-session (2.1.2)
       base64 (>= 0.1.0)
@@ -379,7 +379,8 @@ DEPENDENCIES
   net-smtp
   pg (>= 0.18, < 2.0)
   puma (~> 7.2.1)
-  rack-mini-profiler (~> 2.0)
+  rack-mini-profiler (~> 5.0)
+  rack-proxy (~> 0.8.3)
   rails (~> 8.1.4)
   rqrcode (~> 2.2.0)
   rubocop (~> 1.93)

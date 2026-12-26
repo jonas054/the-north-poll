@@ -47,7 +47,8 @@ group :development do
   # see:
   # https://github.com/MiniProfiler/rack-mini-profiler/blob/master/README.md
   gem 'listen', '~> 3.3'
-  gem 'rack-mini-profiler', '~> 2.0'
+  gem 'rack-mini-profiler', '~> 5.0'
+  gem 'rack-proxy', '~> 0.8.3'
   gem 'rubocop', '~> 1.93'
   gem 'rubocop-capybara', '~> 3.1'
   gem 'rubocop-rails', '~> 2.38'
