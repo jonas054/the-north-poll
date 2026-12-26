@@ -192,11 +192,12 @@ span.invisible-odd {
     padding: 8px 10px;
     border: 1px solid #c5cdd9;
     border-radius: 6px;
-    width: min(100%, 420px);
+    width: 100%;
+    max-width: 420px;
   }
 
   .rename-form input[type='text'] {
-    width: min(100%, 320px);
+    max-width: 320px;
   }
 
   .rename-form input {
