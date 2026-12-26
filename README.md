@@ -8,7 +8,7 @@ confidence levels.
 
 ## Run locally
 
-The app requires Ruby 3.4.9, Node 16.13.2, Yarn 1.21.1, and PostgreSQL.
+The app requires Ruby 3.4.9, Node 22.15.0, Yarn 1.21.1, and PostgreSQL.
 Use a Ruby and Node version manager to activate the versions declared in
 `.ruby-version` and `package.json`.
 
@@ -18,24 +18,22 @@ Install the dependencies and prepare the development and test databases:
 bundle install
 corepack enable
 corepack prepare yarn@1.21.1 --activate
-corepack yarn install --frozen-lockfile --ignore-engines
+corepack yarn install --frozen-lockfile
 bin/rails db:prepare
 ```
 
-Start Rails and Webpack in separate terminals:
+Start Rails and the JavaScript build in separate terminals:
 
 ```sh
 ./bin/rails s
 ```
 
 ```sh
-corepack yarn --version
-./bin/webpack-dev-server
+corepack yarn build:watch
 ```
 
-Open `http://127.0.0.1:3000`. The Webpack development server runs on port
-3035 and is needed for the JavaScript and live-update features. `rails s`
-alone will render the server pages, but JavaScript assets will not load.
+Open `http://127.0.0.1:3000`. The JavaScript bundle is rebuilt into
+`app/assets/builds` by esbuild and served by the Rails asset pipeline.
 
 ## Test locally
 
