@@ -79,6 +79,20 @@ input[type='radio'] {
     color: red;
 }
 
+.next-poll-frame {
+    border: 1px solid #c5cdd9;
+    border-radius: 4mm;
+    padding: 4mm;
+    margin: 4mm 0;
+}
+
+.next-poll-frame input[type='text'],
+.next-poll-frame input[type='submit'] {
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+}
+
 .help {
     color: gray;
     font-size: 11mm;

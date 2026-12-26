@@ -9,19 +9,6 @@
   }
 %>
 
-<%= form_with(url: '/poll') do %>
-  <%= label_tag(:title, "Title:") %>
-  <%= text_field_tag(:title, '', class: flash.to_hash.dig('error', 'field') == 'title' ? 'error' : '') %>
-  <%= hidden_field(:previous_poll, :id) %>
-  <br/>
-  <br/>
-  <div class="error-message">
-    <%= flash.to_hash.dig('error', 'text') %>
-  </div>
-  <br/>
-  <%= submit_tag("Create another poll") %> that follows "<%= @previous_poll.title %>"
-<% end %>
-
 <br/>
 
 <h3>Link to edit and vote:</h3>
@@ -34,3 +21,17 @@
   <br/>
   <%= poll.title %>
 <% end %>
+
+<%= form_with(url: '/poll') do %>
+  <div class="next-poll-frame">
+    <b>Extend poll:</b>
+    <%= label_tag(:title, "") %>
+    <%= text_field_tag(:title, '', class: flash.to_hash.dig('error', 'field') == 'title' ? 'error' : '') %>
+    <%= hidden_field(:previous_poll, :id) %>
+    <%= submit_tag("Add after #{@previous_poll.title}") %>
+    <div class="error-message">
+      <%= flash.to_hash.dig('error', 'text') %>
+    </div>
+  </div>
+<% end %>
+
