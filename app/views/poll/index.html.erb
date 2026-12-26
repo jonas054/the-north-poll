@@ -18,7 +18,7 @@
   }
 </script>
 
-<%= form_with(url: 'poll') do %>
+<%= form_with(url: '/poll') do %>
   <%= label_tag(:title, "Title:") %>
   <%= text_field_tag(:title, params['title'], onfocus: 'unhide("titlehelp")', onfocusout: 'hide("titlehelp")', class: flash.to_hash.dig('error', 'field') == 'title' ? 'error' : '') %>
   <br/>

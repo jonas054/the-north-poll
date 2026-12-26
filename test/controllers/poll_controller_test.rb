@@ -12,6 +12,26 @@ class PollControllerTest < ActionDispatch::IntegrationTest
     assert_equal 'Yes,No', Poll.last.scale.list
   end
 
+  test 'should accept the authenticity token rendered for the new poll form' do
+    original_allow_forgery_protection = ActionController::Base.allow_forgery_protection
+    ActionController::Base.allow_forgery_protection = true
+
+    get 'http://www.example.com/poll'
+    token = css_select('form input[name="authenticity_token"]').first['value']
+
+    post 'http://www.example.com/poll',
+         params: {
+           authenticity_token: token,
+           title: 'CSRF regression poll',
+           scale: { list: 'Yes,No' }
+         }
+
+    assert_response :redirect
+    assert_redirected_to %r{/poll/create_linked/\d+}
+  ensure
+    ActionController::Base.allow_forgery_protection = original_allow_forgery_protection
+  end
+
   test 'should show a poll' do
     get 'http://www.example.com/poll/22'
     assert_response :success
