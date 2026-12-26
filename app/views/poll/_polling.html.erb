@@ -6,7 +6,7 @@
     var request = new XMLHttpRequest();
     var asyncRequest = true;
 
-    request.open('GET', '<%= path %>', asyncRequest);
+    request.open('GET', '<%= raw(j(path)) %>', asyncRequest);
 
     var headers = {};
     var csrfTokenElement = document.querySelector('meta[name="csrf-token"]')

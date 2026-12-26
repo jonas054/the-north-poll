@@ -47,6 +47,29 @@ class PollControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'results polling should preserve the editor editkey' do
+    scale = Scale.create!(list: '1,2,3')
+    first = Poll.create!(title: 'A', scale:, key: '1234')
+    second = Poll.create!(title: 'B', scale:, key: '5678',
+                         previous_poll_id: first.id)
+    first.update!(next_poll_id: second.id)
+
+    get "http://www.example.com/poll/#{first.id}/results",
+        params: { vote: '2', editkey: first.editkey }
+
+    assert_response :success
+    assert_includes response.body,
+                    "/poll/#{first.id}/single_results?vote=2&editkey=#{first.editkey}"
+    assert_not_includes response.body, '&amp;editkey'
+
+    get "http://www.example.com/poll/#{first.id}/single_results",
+        params: { vote: '2', editkey: first.editkey }
+
+    assert_response :success
+    assert_includes response.body,
+                    "/poll/#{second.id}?key=#{second.key}&amp;editkey=#{second.editkey}"
+  end
+
   test 'should remove old polls from database' do
     assert_equal ['First poll', 'Second poll'], Poll.all.map(&:title)
     assert_equal 2, Vote.count
