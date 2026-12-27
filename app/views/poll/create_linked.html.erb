@@ -11,14 +11,14 @@
 
 <br/>
 
-<h3>Link to edit and vote:</h3>
+<h3>Edit and vote:</h3>
 <a class="<%= container_class %>" href="/poll/<%= first.id%>?qr&amp;key=<%= first.key %>&editkey=<%= first.editkey %>">---</a>
 
-<h3>Link to vote:</h3>
+<h3>Vote:</h3>
 <a class="<%= container_class %>" href="/poll/<%= first.id%>?qr&amp;key=<%= first.key %>">---</a>
 
 <% @previous_poll.chain[1..-1].each do |poll| %>
-  <br/>
+  <%= " \u00B7 " %>
   <%= poll.title %>
 <% end %>
 
