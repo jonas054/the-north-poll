@@ -2,12 +2,12 @@
 
 <h3>Vote:</h3>
 <% polls.each_with_index do |poll, index| %>
-  <%= " ⚪️ " unless index.zero? %>
+  <%= " \u00B7 " unless index.zero? %>
   <a href="/poll/<%= poll.id %>?qr&amp;key=<%= poll.key %>"><%= poll.title %></a>
 <% end %>
 
 <h3>Edit titles and vote:</h3>
 <% polls.each_with_index do |poll, index| %>
-  <%= " ⚪️ " unless index.zero? %>
+  <%= " \u00B7 " unless index.zero? %>
   <a href="/poll/<%= poll.id %>?qr&amp;key=<%= poll.key %>&amp;editkey=<%= poll.editkey %>"><%= poll.title %></a>
 <% end %>
