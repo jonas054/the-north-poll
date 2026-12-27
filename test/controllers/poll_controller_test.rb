@@ -47,6 +47,42 @@ class PollControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'create linked lists every poll in the chain with vote and edit links' do
+    scale = Scale.create!(list: '1,2,3')
+    first = Poll.create!(title: 'A', scale:, key: '1111')
+    second = Poll.create!(title: 'B', scale:, key: '2222', previous_poll_id: first.id)
+    third = Poll.create!(title: 'C', scale:, key: '3333', previous_poll_id: second.id)
+    first.update!(next_poll_id: second.id)
+    second.update!(next_poll_id: third.id)
+
+    get "http://www.example.com/poll/create_linked/#{third.id}",
+        params: { key: third.key }
+
+    assert_response :success
+    assert_includes response.body, "/poll/title/#{third.id}?linked=true"
+
+    [first, second, third].each do |poll|
+      assert_select "a[href='/poll/#{poll.id}?qr&key=#{poll.key}']", text: poll.title
+      assert_select(
+        "a[href='/poll/#{poll.id}?qr&key=#{poll.key}&editkey=#{poll.editkey}']",
+        text: poll.title
+      )
+    end
+  end
+
+  test 'linked polling returns every poll in the chain' do
+    scale = Scale.create!(list: '1,2,3')
+    first = Poll.create!(title: 'A', scale:, key: '1111')
+    second = Poll.create!(title: 'B', scale:, key: '2222', previous_poll_id: first.id)
+    first.update!(next_poll_id: second.id)
+
+    get "http://www.example.com/poll/title/#{second.id}", params: { linked: 'true' }
+
+    assert_response :success
+    assert_select "a[href='/poll/#{first.id}?qr&key=#{first.key}']", text: 'A'
+    assert_select "a[href='/poll/#{second.id}?qr&key=#{second.key}']", text: 'B'
+  end
+
   test 'results polling should preserve the editor editkey' do
     scale = Scale.create!(list: '1,2,3')
     first = Poll.create!(title: 'A', scale:, key: '1234')

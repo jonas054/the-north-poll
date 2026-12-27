@@ -68,7 +68,7 @@ class PollController < ApplicationController
   def title
     @poll = find_poll
     @edit_mode = params[:editkey] == @poll.editkey
-    render partial: 'title'
+    render partial: params[:linked] ? 'linked' : 'title'
   end
 
   def skip

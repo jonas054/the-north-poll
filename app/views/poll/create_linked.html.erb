@@ -1,26 +1,15 @@
 <%=
   container_class = "liveupdate-#{rand(1_000_000_000)}"
-  first = @previous_poll.chain.first
-  edit_privilege = @edit_mode ? "?editkey=#{@poll.editkey}" : ''
   render partial: "polling", locals: {
-    path: "/poll/title/#{first.id}#{edit_privilege}",
+    path: "/poll/title/#{@previous_poll.id}?linked=true",
     interval: 3000,
     container_class: container_class
   }
 %>
 
-<br/>
-
-<h3>Edit and vote:</h3>
-<a class="<%= container_class %>" href="/poll/<%= first.id%>?qr&amp;key=<%= first.key %>&editkey=<%= first.editkey %>">---</a>
-
-<h3>Vote:</h3>
-<a class="<%= container_class %>" href="/poll/<%= first.id%>?qr&amp;key=<%= first.key %>">---</a>
-
-<% @previous_poll.chain[1..-1].each do |poll| %>
-  <%= " \u00B7 " %>
-  <%= poll.title %>
-<% end %>
+<div class="<%= container_class %>">
+  <%= render partial: "linked", locals: { polls: @previous_poll.chain } %>
+</div>
 
 <%= form_with(url: '/poll') do %>
   <div class="next-poll-frame">
