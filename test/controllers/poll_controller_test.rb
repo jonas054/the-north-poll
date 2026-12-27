@@ -1,6 +1,18 @@
 require 'test_helper'
 
 class PollControllerTest < ActionDispatch::IntegrationTest
+  test 'root page presents join and create alternatives' do
+    get 'http://www.example.com/'
+
+    assert_response :success
+    assert_select 'h2.root-choice-heading', text: 'Choose an option'
+    assert_select 'table.root-options tr td.root-option', count: 2
+    assert_select 'td.root-option h2', text: 'Join an existing poll'
+    assert_select "form[action='/poll/get']"
+    assert_select 'td.root-option h2', text: 'Create a new poll'
+    assert_select "a.root-action[href='/poll']", text: 'Create new poll'
+  end
+
   test 'should redirect create' do
     assert_equal 2, Poll.count
     post 'http://www.example.com/poll',

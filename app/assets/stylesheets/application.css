@@ -122,6 +122,79 @@ span.invisible-odd {
   clear: both;
 }
 
+.root-choice-heading {
+  margin-bottom: 4mm;
+}
+
+.root-options,
+.root-options tbody,
+.root-options tr,
+.root-options .root-option {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.root-options {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.root-options .root-option {
+  border: 1px solid #c5cdd9;
+  border-radius: 4mm;
+  padding: 4mm;
+  background: #ffffff;
+  vertical-align: top;
+}
+
+.root-options .root-option + .root-option {
+  margin-top: 4mm;
+}
+
+.root-option h2 {
+  margin: 0 0 4mm;
+  font-size: 16mm;
+}
+
+.root-code-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.root-code-field input[type='text'] {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.root-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 12mm;
+  box-sizing: border-box;
+  margin-top: 4mm;
+  padding: 2mm 4mm;
+  border: 2px solid #1f6feb;
+  border-radius: 2mm;
+  background: #1f6feb;
+  color: #ffffff;
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.root-action:hover {
+  border-color: #1a5bd1;
+  background: #1a5bd1;
+  color: #ffffff;
+}
+
 /* Desktop: the mm-based sizes above are tuned for phones. Phones report a coarse pointer and no hover, and iOS lays out pages without a viewport tag at ~980px, so width alone is not enough. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   * {
@@ -229,6 +302,67 @@ span.invisible-odd {
 
   input[type='submit']:hover {
     background: #1a5bd1;
+  }
+
+  .root-choice-heading {
+    margin-bottom: 24px;
+  }
+
+  .root-options {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 16px 0;
+  }
+
+  .root-options tbody {
+    display: table-row-group;
+  }
+
+  .root-options tr {
+    display: table-row;
+  }
+
+  .root-options .root-option {
+    display: table-cell;
+    position: relative;
+    width: 50%;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .root-options .root-option + .root-option {
+    margin-top: 0;
+  }
+
+  .root-options .root-link {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    width: auto;
+    margin-top: 0;
+  }
+
+  .root-option h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+  }
+
+  .root-code-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .root-code-field label {
+    white-space: nowrap;
+  }
+
+  .root-action {
+    min-height: 40px;
+    margin-top: 16px;
+    padding: 8px 18px;
+    border-radius: 6px;
   }
 
   td,

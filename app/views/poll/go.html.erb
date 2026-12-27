@@ -1,20 +1,25 @@
-<%= form_with(url: '/poll/get') do %>
-<div class="row">
-  <div class="column">
-    <%= label_tag(:code, "Enter code:") %>
-  </div>
-  <div class="column">
-    <%= text_field_tag(:code, params[:code], id: "codefield") %>
-  </div>
-</div>
-<br/>
-<%= submit_tag("Go to poll") %>
-<% end %>
+<h2 class="root-choice-heading">Choose an option</h2>
 
-<br/>
-<br/>
-<br/>
-<%= link_to "Create new poll", "/poll" %>
+<table class="root-options">
+  <tbody>
+    <tr>
+      <td class="root-option">
+        <h2>Join an existing poll</h2>
+        <%= form_with(url: '/poll/get') do %>
+          <div class="root-code-field">
+            <%= label_tag(:code, "Enter poll code:") %>
+            <%= text_field_tag(:code, params[:code], id: "codefield") %>
+          </div>
+          <%= submit_tag("Go to poll", class: "root-action") %>
+        <% end %>
+      </td>
+      <td class="root-option">
+        <h2>Create a new poll</h2>
+        <%= link_to "Create new poll", "/poll", class: "root-action root-link" %>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 <script>
   document.getElementById("codefield").focus();
