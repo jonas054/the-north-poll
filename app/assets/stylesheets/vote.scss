@@ -12,16 +12,15 @@
 }
 
 .vote-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2mm 6mm;
     margin: 0;
 }
 
 .vote-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2mm;
     min-width: 0;
-    margin: 0 0 2mm;
+    margin: 0;
     padding: 0;
     border: 0;
 }
@@ -33,7 +32,8 @@
 
 .vote-segments {
     position: relative;
-    display: inline-flex;
+    display: flex;
+    width: max-content;
     border: 1px solid #1f6feb;
     border-radius: 0.5em;
     overflow: hidden;

@@ -365,12 +365,19 @@ span.invisible-odd {
     border-radius: 6px;
   }
 
-  .vote-filter legend,
-  .vote-segments label {
+  .vote-filters {
+    gap: 12px 32px;
+    align-items: center;
+  }
+
+  .vote-filter legend {
+    float: left;
+    margin: 7px 12px 0 0;
     font-size: 18px;
   }
 
   .vote-segments label {
+    font-size: 18px;
     padding: 6px 16px;
   }
 
