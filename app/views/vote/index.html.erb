@@ -16,25 +16,27 @@
 <br />
 
 <% @chains.each do |chain| %>
-  <table>
-    <thead>
-      <% chain.each do |poll| %>
-      <th title="<%= poll.key %>">
-        <%= link_to poll.title, "/poll/#{poll.id}?key=#{poll.key}&editkey=#{poll.editkey}" %>
-      </th>
-      <% end %>
-    </thead>
+  <div class="poll-series">
+    <table>
+      <thead>
+        <% chain.each do |poll| %>
+          <th title="<%= poll.key %>">
+            <%= link_to poll.title, "/poll/#{poll.id}?key=#{poll.key}&editkey=#{poll.editkey}" %>
+          </th>
+        <% end %>
+      </thead>
 
-    <tbody>
-      <% chain.each do |poll| %>
-        <td>
-          <% poll.votes.each do |vote| %>
-            <% archived_class = @hide_archived ? 'invisible' : 'strikethrough' %>
-            <span class="<%= vote.is_archived? ? archived_class : '' %>"><%= vote.content %></span>
-          <% end %>
-        </td>
-      <% end %>
-    </tbody>
-  </table>
+      <tbody>
+        <% chain.each do |poll| %>
+          <td>
+            <% poll.votes.each do |vote| %>
+              <% archived_class = @hide_archived ? 'invisible' : 'strikethrough' %>
+              <span class="<%= vote.is_archived? ? archived_class : '' %>"><%= vote.content %></span>
+            <% end %>
+          </td>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
   <p/>
 <% end %>
