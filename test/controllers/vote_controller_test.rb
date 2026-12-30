@@ -1,6 +1,21 @@
 require 'test_helper'
 
 class VoteControllerTest < ActionDispatch::IntegrationTest
+  test 'should render vote filters as segmented radio buttons' do
+    get 'http://www.example.com/vote?hide_archived=true&hide_empty=false'
+
+    assert_response :success
+    assert_select 'form.vote-filters[action="/vote"][method="get"]'
+    assert_select 'legend', text: 'Archived votes'
+    assert_select 'legend', text: 'Empty series'
+    assert_select 'input[type="radio"][name="hide_archived"][checked]', count: 1
+    assert_select 'input[type="radio"][name="hide_archived"][value="true"][checked]'
+    assert_select 'input[type="radio"][name="hide_empty"][value="false"][checked]'
+    assert_select 'input[type="radio"][name="hide_empty"][checked]', count: 1
+    assert_select 'label', text: 'Show', count: 2
+    assert_select 'label', text: 'Hide', count: 2
+  end
+
   test 'should create vote and redirect to results' do
     assert_equal 2, votes.size
     assert_equal 2, Vote.all.size

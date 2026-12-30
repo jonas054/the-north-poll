@@ -10,3 +10,69 @@
     width: 100%;
     overflow-x: auto;
 }
+
+.vote-filters {
+    margin: 0;
+}
+
+.vote-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2mm;
+    min-width: 0;
+    margin: 0 0 2mm;
+    padding: 0;
+    border: 0;
+}
+
+.vote-filter legend {
+    padding: 0;
+    font-size: 0.55em;
+}
+
+.vote-segments {
+    position: relative;
+    display: inline-flex;
+    border: 1px solid #1f6feb;
+    border-radius: 0.5em;
+    overflow: hidden;
+}
+
+.vote-segments input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+.vote-segments label {
+    padding: 0.15em 0.6em;
+    background: #ffffff;
+    color: #1f6feb;
+    font-size: 0.55em;
+    cursor: pointer;
+}
+
+.vote-segments label + input[type="radio"] + label {
+    border-left: 1px solid #1f6feb;
+}
+
+.vote-segments label:hover {
+    background: #f0f6ff;
+}
+
+.vote-segments input[type="radio"]:checked + label {
+    background: #1f6feb;
+    color: #ffffff;
+}
+
+.vote-segments input[type="radio"]:checked + label:hover {
+    background: #1a5bd1;
+}
+
+.vote-segments input[type="radio"]:focus-visible + label {
+    outline: 2px solid #1f6feb;
+    outline-offset: -2px;
+}

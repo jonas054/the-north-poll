@@ -1,16 +1,26 @@
-<% if @hide_archived %>
-  <%= link_to "Show archived votes", "/vote/?hide_archived=false&hide_empty=#{@hide_empty}" %>
-<% else %>
-  <%= link_to "Hide archived votes", "/vote/?hide_archived=true&hide_empty=#{@hide_empty}" %>
-<% end %>
+<form action="/vote" method="get" class="vote-filters">
+  <fieldset class="vote-filter">
+    <legend>Archived votes</legend>
+    <div class="vote-segments">
+      <%= radio_button_tag :hide_archived, false, !@hide_archived, id: 'archived-show' %>
+      <%= label_tag 'archived-show', 'Show' %>
+      <%= radio_button_tag :hide_archived, true, @hide_archived, id: 'archived-hide' %>
+      <%= label_tag 'archived-hide', 'Hide' %>
+    </div>
+  </fieldset>
 
-❅
+  <fieldset class="vote-filter">
+    <legend>Empty series</legend>
+    <div class="vote-segments">
+      <%= radio_button_tag :hide_empty, false, !@hide_empty, id: 'empty-show' %>
+      <%= label_tag 'empty-show', 'Show' %>
+      <%= radio_button_tag :hide_empty, true, @hide_empty, id: 'empty-hide' %>
+      <%= label_tag 'empty-hide', 'Hide' %>
+    </div>
+  </fieldset>
 
-<% if @hide_empty %>
-  <%= link_to "Show empty series", "/vote/?hide_archived=#{@hide_archived}&hide_empty=false" %>
-<% else %>
-  <%= link_to "Hide empty series", "/vote/?hide_archived=#{@hide_archived}&hide_empty=true" %>
-<% end %>
+  <noscript><input type="submit" value="Apply"></noscript>
+</form>
 
 <br />
 <br />

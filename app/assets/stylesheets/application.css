@@ -365,6 +365,15 @@ span.invisible-odd {
     border-radius: 6px;
   }
 
+  .vote-filter legend,
+  .vote-segments label {
+    font-size: 18px;
+  }
+
+  .vote-segments label {
+    padding: 6px 16px;
+  }
+
   td,
   th {
     padding: 8px 14px;
